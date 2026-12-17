@@ -1,18 +1,17 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-
-  // Sub-path the site is served from when deployed
-  base: '/Liam_Jackson_Portfolio/',
-
+  base: '/',
   server: {
-    // During development, forward API and auth requests to the Express server
     proxy: {
       '/api': 'http://localhost:3000',
       '/auth': 'http://localhost:3000',
     },
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/setupTests.ts',
   },
 })

@@ -24,7 +24,7 @@ function ProjectCard({ project, isAdmin = false, onDelete }: ProjectCardProps) {
     <article className="project-card">
       {/* Screenshot, or the first letter of the title if there's no image */}
       {image ? (
-        <img src={imageSrc} alt={`Screenshot of ${title}`} className="project-image" />
+        <img src={imageSrc} alt={`Screenshot of ${title}`} className="project-image" loading="lazy" decoding="async" />
       ) : (
         <div className="project-image project-image-placeholder" aria-hidden="true">
           {title.charAt(0)}

@@ -2,7 +2,7 @@
  * About page.
  * Profile photo, short bio, and links to view or download my resume.
  */
-import profilePhoto from '../assets/profile.jfif'
+import profilePhoto from '../assets/profile.webp'
 import './About.css'
 
 // The resume PDF lives in client/public, so build the path from the site's base URL

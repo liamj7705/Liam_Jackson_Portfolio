@@ -2,6 +2,7 @@
  * App layout and routes.
  * The navbar and footer appear on every page; the page in between changes with the URL.
  */
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 
 // Layout components
@@ -12,18 +13,16 @@ import AdminRoute from './components/AdminRoute'
 
 // Public pages
 import Home from './pages/Home'
-import About from './pages/About'
-import Projects from './pages/Projects'
-import Education from './pages/Education'
-import Services from './pages/Services'
-import Contact from './pages/Contact'
-import Signin from './pages/Signin'
-import Signup from './pages/Signup'
-
-// Admin pages
-import ProjectForm from './pages/ProjectForm'
-import QualificationForm from './pages/QualificationForm'
-import Messages from './pages/Messages'
+const About = lazy(() => import('./pages/About'))
+const Projects = lazy(() => import('./pages/Projects'))
+const Education = lazy(() => import('./pages/Education'))
+const Services = lazy(() => import('./pages/Services'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Signin = lazy(() => import('./pages/Signin'))
+const Signup = lazy(() => import('./pages/Signup'))
+const ProjectForm = lazy(() => import('./pages/ProjectForm'))
+const QualificationForm = lazy(() => import('./pages/QualificationForm'))
+const Messages = lazy(() => import('./pages/Messages'))
 
 import './App.css'
 
@@ -34,39 +33,41 @@ function App() {
       <Navbar />
 
       <main>
-        <Routes>
-          {/* Public pages */}
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/education" element={<Education />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/signin" element={<Signin />} />
-          <Route path="/signup" element={<Signup />} />
+        <Suspense fallback={<p className="container">Loading...</p>}>
+          <Routes>
+            {/* Public pages */}
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/education" element={<Education />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/signin" element={<Signin />} />
+            <Route path="/signup" element={<Signup />} />
 
-          {/* Admin-only pages */}
-          <Route
-            path="/projects/new"
-            element={<AdminRoute><ProjectForm /></AdminRoute>}
-          />
-          <Route
-            path="/projects/:projectId/edit"
-            element={<AdminRoute><ProjectForm /></AdminRoute>}
-          />
-          <Route
-            path="/education/new"
-            element={<AdminRoute><QualificationForm /></AdminRoute>}
-          />
-          <Route
-            path="/education/:qualificationId/edit"
-            element={<AdminRoute><QualificationForm /></AdminRoute>}
-          />
-          <Route
-            path="/messages"
-            element={<AdminRoute><Messages /></AdminRoute>}
-          />
-        </Routes>
+            {/* Admin-only pages */}
+            <Route
+              path="/projects/new"
+              element={<AdminRoute><ProjectForm /></AdminRoute>}
+            />
+            <Route
+              path="/projects/:projectId/edit"
+              element={<AdminRoute><ProjectForm /></AdminRoute>}
+            />
+            <Route
+              path="/education/new"
+              element={<AdminRoute><QualificationForm /></AdminRoute>}
+            />
+            <Route
+              path="/education/:qualificationId/edit"
+              element={<AdminRoute><QualificationForm /></AdminRoute>}
+            />
+            <Route
+              path="/messages"
+              element={<AdminRoute><Messages /></AdminRoute>}
+            />
+          </Routes>
+        </Suspense>
       </main>
 
       <Footer />

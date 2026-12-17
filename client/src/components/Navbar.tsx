@@ -4,7 +4,7 @@
  */
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
-import LiamLogo from '../assets/LiamLogo.png'
+import LiamLogo from '../assets/LiamLogo.webp'
 import './Navbar.css'
 
 // Links to each page of the site
@@ -35,7 +35,7 @@ function Navbar() {
       <nav className="navigation" aria-label="Main navigation">
         {/* Logo */}
         <NavLink to="/" className="logo-link" aria-label="Go to home page">
-          <img src={LiamLogo} alt="Liam Jackson" className="logo-img" />
+          <img src={LiamLogo} alt="Liam Jackson" className="logo-img" height={200} width={200} />
         </NavLink>
 
         <div className="nav-links">
