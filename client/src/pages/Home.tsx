@@ -64,7 +64,7 @@ function Home() {
           <p className="mission-text">
             To build reliable, well-designed software and websites that solve
             real problems, help businesses grow, and make the web easier for
-            everyone to use.
+            everyone to use. Open to freelance web development projects. Reach out through the contact page to get started.
           </p>
         </div>
       </section>
