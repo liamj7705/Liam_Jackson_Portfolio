@@ -18,12 +18,6 @@ mongoose.connection.on("error", () => {
   throw new Error(`unable to connect to database: ${config.mongoUri}`);
 });
 
-// ---------- Root route ----------
-// Simple health check to confirm the API is running
-app.get("/", (req, res) => {
-  res.json({ message: "Welcome to User application." });
-});
-
 // ---------- Start server ----------
 app.listen(config.port, (err) => {
   if (err) {
